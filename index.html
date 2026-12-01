@@ -19,7 +19,16 @@
         height="140"
       >
       <div class="cv-intro">
-        <h1>Tupanditta</h1>
+        <h1>Tupanditta<span id="cmd-text" class="cmd-text" aria-hidden="true"></span></h1>
+        <input
+          id="cmd-input"
+          class="cmd-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Terminal: escribe un comando (clear, cd formacion.txt, cd habilidades.txt, cd proyectos.txt, cd)"
+        >
         <p class="cv-role">Estudiante de Ingeniería Informática · UPNA</p>
         <p class="cv-bio">
           Breve descripción personal: interes en uso de agentes de IA para el desarrollo y 
@@ -33,7 +42,7 @@
       </div>
     </header>
 
-    <section class="cv-section">
+    <section class="cv-section" id="formacion">
       <h2>Formación</h2>
       <ul>
         <li>
@@ -43,7 +52,7 @@
       </ul>
     </section>
 
-    <section class="cv-section">
+    <section class="cv-section" id="habilidades">
       <h2>Habilidades</h2>
       <ul>
         <li>HTML, CSS, Python, C++, MARKDOWN</li>
@@ -54,7 +63,7 @@
       </ul>
     </section>
 
-    <section class="cv-section">
+    <section class="cv-section" id="proyectos">
       <h2>Proyectos</h2>
       <ul>
         <li>
@@ -79,5 +88,6 @@
   </main>
 
   <script src="js/matrix.js"></script>
+  <script src="js/terminal.js"></script>
 </body>
 </html>

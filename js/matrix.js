@@ -49,5 +49,8 @@
 
   resize();
   window.addEventListener("resize", resize);
+
+  // Permite reiniciar la lluvia desde la terminal (comando "clear")
+  window.matrixRain = { reset: resize };
   setInterval(draw, 50);
 })();

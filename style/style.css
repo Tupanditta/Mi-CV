@@ -186,6 +186,45 @@ body::after {
   animation: blink 1s steps(1) infinite;
 }
 
+.cv-intro h1 {
+  cursor: text;
+}
+
+/* Texto que se escribe en la terminal, entre el nombre y el cursor */
+.cmd-text {
+  margin-left: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cyan);
+  text-shadow:
+    0 0 6px rgba(79, 214, 255, 0.8),
+    0 0 14px rgba(79, 214, 255, 0.5);
+  white-space: pre;
+}
+
+.cmd-text:empty {
+  margin-left: 0;
+}
+
+.cmd-text.is-error {
+  color: #ff5f57;
+  text-shadow: 0 0 8px rgba(255, 95, 87, 0.7);
+}
+
+/* Input real invisible que recibe el teclado (16px evita el zoom en iOS) */
+.cmd-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @keyframes blink {
   50% {
     opacity: 0;
@@ -267,6 +306,19 @@ body::after {
   border: 1px solid var(--border);
   border-radius: 6px;
   counter-reset: line;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Sección destacada con "cd <seccion>.txt" */
+.cv-section.is-active ul {
+  border-color: var(--green);
+  box-shadow:
+    0 0 0 1px var(--green),
+    0 0 24px rgba(57, 255, 136, 0.35);
+}
+
+.cv-section.is-active h2 {
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.6);
 }
 
 /* Números de línea como en un editor de código */
