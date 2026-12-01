@@ -1,0 +1,342 @@
+/* Plantilla de CV personal — Práctica 11 Git
+   Tema: terminal / IDE oscuro ("hacker console") */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap");
+
+:root {
+  --bg: #0b0f14;
+  --bg-grid: rgba(57, 255, 136, 0.04);
+  --panel: #11161d;
+  --panel-bar: #1a212b;
+  --border: #243040;
+  --text: #c9d4e0;
+  --muted: #7a8797;
+  --green: #39ff88;
+  --cyan: #4fd6ff;
+  --magenta: #ff4fd8;
+  --yellow: #ffd54f;
+  --mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Rejilla tipo "matriz" de fondo */
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+}
+
+/* Efecto de líneas de escaneo de monitor CRT */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+  z-index: 10;
+}
+
+/* ---------- Ventana de terminal ---------- */
+
+.cv {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3.75rem 2rem 2rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(57, 255, 136, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(57, 255, 136, 0.06);
+  overflow: hidden;
+}
+
+/* Barra de título con los tres botones de ventana */
+.cv::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.25rem;
+  background:
+    radial-gradient(circle at 1.1rem 50%, #ff5f57 0.35rem, transparent 0.38rem),
+    radial-gradient(circle at 2.1rem 50%, #febc2e 0.35rem, transparent 0.38rem),
+    radial-gradient(circle at 3.1rem 50%, #28c840 0.35rem, transparent 0.38rem),
+    var(--panel-bar);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Título de la ventana */
+.cv::after {
+  content: "tupanditta@upna: ~/cv — bash";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.25rem;
+  line-height: 2.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cv-header {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.cv-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--green);
+  filter: grayscale(35%) contrast(1.1);
+  box-shadow:
+    4px 4px 0 var(--magenta),
+    -4px -4px 0 var(--cyan);
+  transition: filter 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.cv-photo:hover {
+  filter: none;
+  transform: translate(-2px, -2px);
+  box-shadow:
+    6px 6px 0 var(--magenta),
+    -6px -6px 0 var(--cyan),
+    0 0 24px rgba(57, 255, 136, 0.4);
+}
+
+.cv-intro h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--green);
+  text-shadow: 0 0 12px rgba(57, 255, 136, 0.45);
+}
+
+/* Prompt delante del nombre */
+.cv-intro h1::before {
+  content: "$ whoami\A";
+  white-space: pre;
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-shadow: none;
+}
+
+/* Cursor parpadeante */
+.cv-intro h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.25rem;
+  vertical-align: -0.1em;
+  background: var(--green);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cv-role {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+
+.cv-role::before {
+  content: "// ";
+  color: var(--muted);
+}
+
+.cv-bio {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--magenta);
+  color: var(--text);
+}
+
+.cv-email {
+  margin: 0;
+}
+
+.cv-email::before {
+  content: "mail → ";
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cv-email a {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed var(--yellow);
+  transition: color 0.2s, background 0.2s;
+}
+
+.cv-email a:hover {
+  color: var(--bg);
+  background: var(--yellow);
+}
+
+/* ---------- Secciones ---------- */
+
+.cv-section {
+  margin-bottom: 1.75rem;
+}
+
+.cv-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cyan);
+  text-transform: lowercase;
+}
+
+/* Cada sección parece un comando "cat" */
+.cv-section h2::before {
+  content: "> cat ";
+  color: var(--green);
+}
+
+.cv-section h2::after {
+  content: ".txt";
+  color: var(--muted);
+}
+
+.cv-section ul {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  counter-reset: line;
+}
+
+/* Números de línea como en un editor de código */
+.cv-section li {
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 2.75rem;
+  counter-increment: line;
+  transition: background 0.15s;
+}
+
+.cv-section li:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section li::before {
+  content: counter(line, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  width: 1.75rem;
+  text-align: right;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.cv-section li:hover {
+  background: rgba(57, 255, 136, 0.06);
+}
+
+.cv-section strong {
+  color: var(--magenta);
+}
+
+/* ---------- Botón de contacto (feature en rama experimental) ---------- */
+
+.btn-contact {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--mono);
+  background: transparent;
+  color: var(--green) !important;
+  text-decoration: none !important;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn-contact::before {
+  content: "./";
+}
+
+.btn-contact:hover {
+  background: var(--green);
+  color: var(--bg) !important;
+  box-shadow: 0 0 18px rgba(57, 255, 136, 0.5);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .cv {
+    padding: 3.5rem 1.25rem 1.5rem;
+  }
+
+  .cv::after {
+    content: "~/cv";
+  }
+
+  .cv-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cv-bio {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-intro h1::after {
+    animation: none;
+  }
+}
